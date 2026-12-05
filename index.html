@@ -1,8 +1,359 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Foxyl Games</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#101826;color:#eef;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
-.c{padding:32px}h1{font-size:2.4rem;margin:0 0 8px}p{opacity:.8}a{color:#ffcf3f}</style></head>
-<body><div class="c"><h1>Foxyl Games</h1><p>Kleine, schnelle Spiele für zwischendurch.</p>
-<p><a href="https://apps.apple.com/app/id1473567010">Bottle Cap - Challenge im App Store</a></p>
-<p>Kontakt: <a href="mailto:foxylgames@outlook.com">foxylgames@outlook.com</a></p></div></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foxyl Games – Kleine Spiele. Grosser Spass.</title>
+<meta name="description" content="Foxyl Games macht kleine, schnelle Spiele für zwischendurch. Jetzt neu: Bottle Cap Challenge für iPhone und iPad.">
+<meta property="og:title" content="Foxyl Games">
+<meta property="og:description" content="Kleine Spiele. Grosser Spass. Jetzt neu: Bottle Cap Challenge.">
+<meta property="og:image" content="https://foxylgames.github.io/img/bcc-icon.webp">
+<meta name="theme-color" content="#16132e">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:"Lilita";src:url(lilita-one-400.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#16132e;--bg2:#211c45;--ink:#fff7ec;--mute:#b9b3d9;
+  --coral:#ff5a6e;--sun:#ffd23f;--teal:#3fd0c2;--orange:#ff8a3d;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.brand,.btn,.chip,.num{font-family:"Lilita",system-ui,sans-serif;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(22,19,46,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;text-decoration:none}
+.brand b{color:var(--orange);font-weight:400}
+.brand svg{width:40px;height:40px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:700 13px system-ui;padding:6px 11px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--bg)}
+@media(max-width:720px){.nav ul li.hide-s{display:none}.brand{font-size:22px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:150%;
+  background:repeating-conic-gradient(from 0deg at 72% 42%,rgba(255,255,255,.035) 0 8deg,transparent 8deg 16deg);pointer-events:none}
+.hero:after{content:"";position:absolute;width:720px;height:720px;right:-160px;top:-120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,138,61,.35),rgba(255,90,110,.12) 45%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,210,63,.12);color:var(--sun);border:1px solid rgba(255,210,63,.35);
+  padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 0 rgba(255,210,63,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.hero h1{font-size:clamp(48px,7.4vw,92px);line-height:.95;margin:20px 0 18px;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--sun),var(--orange) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:520px;margin:0 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;padding:15px 26px;border-radius:16px;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c23246,0 18px 30px rgba(255,90,110,.3)}
+.btn.main:active{transform:translateY(3px);box-shadow:0 2px 0 #c23246}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:var(--ink)}
+.btn.store{background:#000;color:#fff;border:1px solid rgba(255,255,255,.25);font-family:system-ui;font-weight:600;font-size:15px;padding:11px 20px;line-height:1.15;text-align:left}
+.btn.store small{display:block;font-size:11px;opacity:.8;font-weight:500}
+.btn.store b{font-size:20px;font-weight:700}
+.btn.store svg{width:26px;height:26px}
+
+.stage{position:relative;height:600px;display:flex;justify-content:center;align-items:center}
+.phone{width:280px;aspect-ratio:420/910;border-radius:44px;background:#0b0a18;padding:11px;position:relative;
+  box-shadow:0 0 0 2px #2f2a5c,0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #000;transform:rotate(6deg);animation:bob 6s ease-in-out infinite}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:34px}
+.phone:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000;z-index:2}
+@keyframes bob{50%{transform:rotate(4deg) translateY(-14px)}}
+.cap{position:absolute;width:86px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4));animation:float 7s ease-in-out infinite}
+.cap.c1{top:40px;left:4%;animation-delay:-1s;width:96px}
+.cap.c2{bottom:70px;right:0;animation-delay:-3s}
+.cap.c3{top:120px;right:2%;width:62px;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(28deg)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p.lead{margin-inline:auto}.ctas{justify-content:center}.stage{height:520px}.phone{width:240px}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--sun);color:var(--bg);transform:rotate(-2deg);margin:-30px -20px 0;position:relative;z-index:3;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ticker div{display:flex;gap:40px;white-space:nowrap;padding:14px 0;font:28px "Lilita",sans-serif;animation:tick 28s linear infinite;width:max-content}
+.ticker span:nth-child(even){color:var(--coral)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0}
+.sec-head{text-align:center;margin-bottom:54px}
+.sec-head h2{font-size:clamp(38px,5vw,60px);margin:0 0 10px;line-height:1}
+.sec-head p{color:var(--mute);margin:0 auto;max-width:560px;font-size:18px}
+.label{display:inline-block;font:700 13px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+
+/* featured */
+.feat{background:linear-gradient(160deg,#2ec5b6 0%,#1f9fb0 55%,#1c6f9e 100%);border-radius:36px;padding:56px;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:50px;align-items:center;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.feat:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 80% 30%,rgba(255,255,255,.07) 0 7deg,transparent 7deg 14deg)}
+.feat>*{position:relative}
+.feat .top{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.feat .icon{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.feat h3{font-size:44px;margin:0;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.feat .plat{font-weight:700;opacity:.85;font-size:15px}
+.feat p{font-size:19px;margin:0 0 22px;color:#f2fffd}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{background:rgba(22,19,46,.28);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;font-size:17px}
+.stats{display:flex;gap:30px;margin-bottom:30px}
+.num{font-size:44px;line-height:1;color:var(--sun);text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.stats small{display:block;font-weight:700;font-size:13px;opacity:.9}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin}
+.shots img{width:210px;flex:none;border-radius:22px;scroll-snap-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);cursor:zoom-in;transition:transform .2s}
+.shots img:hover{transform:scale(1.03)}
+.hint{font-size:13px;opacity:.75;text-align:center;margin-top:4px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr);padding:34px 22px}.feat h3{font-size:36px}}
+
+/* worlds marquee */
+.worlds{overflow:hidden;padding:20px 0 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.worlds .row{display:flex;gap:22px;width:max-content;animation:tick 40s linear infinite}
+.worlds img{width:170px;border-radius:24px;border:6px solid #0b0a18;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.worlds img:nth-child(odd){transform:rotate(-3deg)}
+.worlds img:nth-child(even){transform:rotate(3deg) translateY(16px)}
+
+/* games grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:var(--bg2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:14px;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:rgba(255,210,63,.5)}
+.card img{width:84px;height:84px;border-radius:20px}
+.card h4{font:26px "Lilita",sans-serif;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.card .tag{align-self:flex-start;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(63,208,194,.15);color:var(--teal)}
+.card.soon{border-style:dashed;border-color:rgba(255,255,255,.2);background:transparent;align-items:center;justify-content:center;text-align:center;min-height:260px}
+.card.soon .q{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;font:48px "Lilita";background:rgba(255,255,255,.06);color:var(--sun);animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(8deg) scale(1.06)}}
+.card .tag.new{background:rgba(255,90,110,.18);color:#ff8fa0}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pill{background:var(--bg2);border-radius:var(--r);padding:28px;border:1px solid rgba(255,255,255,.07)}
+.pill .ico{font-size:34px;margin-bottom:10px}
+.pill h4{font:24px "Lilita",sans-serif;margin:0 0 6px}
+.pill p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* contact / footer */
+.contact{text-align:center;background:linear-gradient(135deg,var(--coral),var(--orange));border-radius:36px;padding:60px 24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.contact h2{font-size:clamp(34px,5vw,54px);margin:0 0 10px;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+.contact p{margin:0 0 26px;font-size:18px}
+.contact .btn{background:var(--bg);color:#fff;box-shadow:0 6px 0 #000}
+footer{padding:50px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+footer a{color:var(--mute)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,8,25,.92);display:none;place-items:center;z-index:100;cursor:zoom-out;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:92vh;border-radius:24px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Foxyl Games">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 10 L24 22 L40 22 L56 10 L52 36 Q48 54 32 58 Q16 54 12 36 Z" fill="#ff8a3d"/>
+        <path d="M8 10 L24 22 L18 26 Z M56 10 L40 22 L46 26 Z" fill="#c4521a"/>
+        <path d="M18 38 Q32 30 46 38 Q42 52 32 54 Q22 52 18 38 Z" fill="#fff7ec"/>
+        <circle cx="24" cy="34" r="3.4" fill="#16132e"/><circle cx="40" cy="34" r="3.4" fill="#16132e"/>
+        <circle cx="25.2" cy="32.8" r="1.1" fill="#fff"/><circle cx="41.2" cy="32.8" r="1.1" fill="#fff"/>
+        <path d="M29 44 Q32 47 35 44 Q32 42 29 44 Z" fill="#16132e"/>
+      </svg>
+      <span>Foxyl<b>Games</b></span>
+    </a>
+    <ul>
+      <li class="hide-s"><a href="#spiele" data-t="nav1">Spiele</a></li>
+      <li class="hide-s"><a href="#ueber" data-t="nav2">Über uns</a></li>
+      <li class="hide-s"><a href="#kontakt" data-t="nav3">Kontakt</a></li>
+      <li class="lang"><button data-l="de" class="on">DE</button><button data-l="en">EN</button></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker"><i></i><span data-t="kicker">Neu im App Store: Bottle Cap Challenge</span></span>
+        <h1><span data-t="h1a">Kleine Spiele.</span><span data-t="h1b">Grosser Spass.</span></h1>
+        <p class="lead" data-t="lead">Foxyl Games macht schnelle Spiele für zwischendurch: ein Finger, sofort losspielen, und trotzdem schwer wieder aufzuhören.</p>
+        <div class="ctas">
+          <a class="btn main" href="#bottle-cap" data-t="cta1">Jetzt entdecken</a>
+          <a class="btn ghost" href="#spiele" data-t="cta2">Alle Spiele</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <img class="cap c1" src="img/cap-red.png" alt="">
+        <img class="cap c3" src="img/cap-blue.png" alt="">
+        <div class="phone"><img src="img/raw-2-kick.webp" alt=""></div>
+        <img class="cap c2" src="img/cap-gold.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+  <section id="bottle-cap">
+    <div class="wrap">
+      <div class="feat rv">
+        <div>
+          <div class="top">
+            <img class="icon" src="img/bcc-icon.webp" alt="Bottle Cap Challenge Icon">
+            <div>
+              <h3>Bottle Cap<br>Challenge</h3>
+              <div class="plat" data-t="plat">Gratis für iPhone &amp; iPad</div>
+            </div>
+          </div>
+          <p data-t="bccDesc">Tippen zum Springen, nochmal tippen zum Kicken: Schiess den Deckel von der Flasche, ohne sie umzuwerfen. Klingt leicht? Warte, bis Vögel, Drehbalken und wackelnde Kisten dazukommen.</p>
+          <div class="stats">
+            <div><div class="num">25</div><small data-t="s1">Welten</small></div>
+            <div><div class="num">1</div><small data-t="s2">Finger</small></div>
+            <div><div class="num">∞</div><small data-t="s3">Rekordjagd</small></div>
+          </div>
+          <div class="chips">
+            <span class="chip" data-t="c1">🥷 Ninja-Kicks</span>
+            <span class="chip" data-t="c2">🏆 Game Center</span>
+            <span class="chip" data-t="c3">✨ Goldene Deckel</span>
+            <span class="chip" data-t="c4">👕 Skins freispielen</span>
+          </div>
+          <a class="btn store" href="https://apps.apple.com/app/id1473567010" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg>
+            <span><small data-t="dl">Jetzt laden im</small><b>App Store</b></span>
+          </a>
+        </div>
+        <div>
+          <div class="shots" id="shots"></div>
+          <div class="hint" data-t="hint">← wischen · antippen zum Vergrössern →</div>
+        </div>
+      </div>
+      <div class="worlds rv" aria-hidden="true"><div class="row" id="worlds"></div></div>
+    </div>
+  </section>
+
+  <section id="spiele" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label" data-t="gl">Unsere Spiele</span>
+        <h2 data-t="gh">Spielesammlung</h2>
+        <p data-t="gp">Hier landet jedes neue Foxyl-Spiel. Schau ab und zu vorbei, es kommt bald mehr.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="ueber" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label" data-t="al">Über Foxyl Games</span>
+        <h2 data-t="ah">Gemacht für die kurze Pause</h2>
+      </div>
+      <div class="about">
+        <div class="pill rv"><div class="ico">👆</div><h4 data-t="a1h">Ein Finger reicht</h4><p data-t="a1p">Keine Tutorials, keine komplizierte Steuerung. Antippen und loslegen.</p></div>
+        <div class="pill rv"><div class="ico">🎨</div><h4 data-t="a2h">Mit Liebe gemacht</h4><p data-t="a2p">Eigene Grafik, eigene Musik, eigene Ideen. Jedes Spiel hat seinen eigenen Charakter.</p></div>
+        <div class="pill rv"><div class="ico">🎁</div><h4 data-t="a3h">Gratis spielen</h4><p data-t="a3p">Alle Spiele sind kostenlos und werden durch faire Werbung finanziert.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact rv">
+        <h2 data-t="kh">Fragen, Ideen, Feedback?</h2>
+        <p data-t="kp">Wir freuen uns über jede Nachricht.</p>
+        <a class="btn" href="mailto:foxylgames@outlook.com">foxylgames@outlook.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Foxyl Games</span>
+    <span><a href="datenschutz.html" data-t="priv">Datenschutz</a> · <a href="mailto:foxylgames@outlook.com" data-t="nav3">Kontakt</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+/* ======== Spiele-Liste: neue Spiele hier einfach ergänzen ======== */
+const GAMES = [
+  { id:"bottle-cap", name:"Bottle Cap Challenge", icon:"img/bcc-icon.webp", href:"#bottle-cap", isNew:true,
+    tag:{de:"iPhone & iPad", en:"iPhone & iPad"},
+    text:{de:"Kick den Deckel, nicht die Flasche! 25 Welten, Game-Center-Bestenliste.", en:"Kick the cap, not the bottle! 25 worlds and a Game Center leaderboard."} }
+];
+
+const T = {
+  de:{}, // Deutsch steht direkt im HTML
+  en:{
+    nav1:"Games",nav2:"About",nav3:"Contact",kicker:"New on the App Store: Bottle Cap Challenge",
+    h1a:"Small games.",h1b:"Big fun.",
+    lead:"Foxyl Games makes quick games for your spare minutes: one finger, instant play, and really hard to put down.",
+    cta1:"Discover now",cta2:"All games",plat:"Free for iPhone & iPad",
+    bccDesc:"Tap to jump, tap again to kick: knock the cap off the bottle without tipping it over. Sounds easy? Wait for the birds, spinning bars and wobbly crates.",
+    s1:"Worlds",s2:"Finger",s3:"High-score hunt",c1:"🥷 Ninja kicks",c2:"🏆 Game Center",c3:"✨ Golden caps",c4:"👕 Unlock skins",
+    dl:"Download on the",hint:"← swipe · tap to enlarge →",
+    gl:"Our games",gh:"Game collection",gp:"Every new Foxyl game lands here. Check back now and then, more is coming soon.",
+    al:"About Foxyl Games",ah:"Made for the short break",
+    a1h:"One finger is enough",a1p:"No tutorials, no complicated controls. Just tap and go.",
+    a2h:"Made with love",a2p:"Original art, original music, original ideas. Every game has its own character.",
+    a3h:"Free to play",a3p:"All games are free and funded by fair advertising.",
+    kh:"Questions, ideas, feedback?",kp:"We love hearing from you.",priv:"Privacy",
+    soonH:"More coming soon",soonP:"The next Foxyl game is already in the works.",newTag:"New"
+  }
+};
+const TICK = {de:["Kick den Deckel","Nicht die Flasche","25 Welten","Gratis spielen","Neue Rekorde"],
+              en:["Kick the cap","Not the bottle","25 worlds","Free to play","New high scores"]};
+const SHOTS = ["1-menu","2-kick","3-golden","4-worlds","5-hazard","6-record","7-shop"];
+const WORLDS = ["4-world-5","4-world-12","5-hazard","4-world-13","1-menu","4-world-17","3-golden","4-world-23"];
+
+const deText = {};
+document.querySelectorAll("[data-t]").forEach(el=>{ if(!(el.dataset.t in deText)) deText[el.dataset.t]=el.innerHTML; });
+T.de = Object.assign({soonH:"Bald mehr Spiele",soonP:"Das nächste Foxyl-Spiel ist schon in Arbeit.",newTag:"Neu"}, deText);
+
+let lang = "de";
+try{ lang = localStorage.getItem("fg-lang") || ((navigator.language||"de").startsWith("de")?"de":"en"); }catch(e){}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{ const v=T[lang][el.dataset.t]; if(v) el.innerHTML=v; });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
+  const words = TICK[lang]; let s=""; for(let i=0;i<4;i++) words.forEach(w=>s+=`<span>${w} ★</span>`);
+  document.getElementById("tick").innerHTML = s;
+  document.getElementById("shots").innerHTML = SHOTS.map(n=>`<img loading="lazy" src="img/bcc-${lang}-${n}.webp" alt="Bottle Cap Challenge Screenshot">`).join("");
+  const g = GAMES.map(x=>`<a class="card rv in" href="${x.href}">
+      <img src="${x.icon}" alt="${x.name}">
+      ${x.isNew?`<span class="tag new">${T[lang].newTag}</span>`:""}
+      <h4>${x.name}</h4><p>${x.text[lang]}</p><span class="tag">${x.tag[lang]}</span></a>`).join("");
+  document.getElementById("grid").innerHTML = g + `<div class="card soon rv in"><div class="q">?</div><h4>${T[lang].soonH}</h4><p>${T[lang].soonP}</p></div>`;
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{ lang=b.dataset.l; try{localStorage.setItem("fg-lang",lang)}catch(e){} render(); });
+
+const w = WORLDS.concat(WORLDS).map(n=>`<img loading="lazy" src="img/raw-${n}.webp" alt="">`).join("");
+document.getElementById("worlds").innerHTML = w;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const lb = document.getElementById("lb");
+document.getElementById("shots").addEventListener("click",e=>{ if(e.target.tagName==="IMG"){ lb.firstElementChild.src=e.target.src; lb.classList.add("on"); }});
+lb.onclick=()=>lb.classList.remove("on");
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+render();
+</script>
+</body>
+</html>
